@@ -48,6 +48,54 @@ function init() {
         isOffline = e.target.checked;
         handleOfflineToggle();
     });
+
+    // Navigation setup
+    setupNavigation();
+}
+
+// Navigation Logic
+function setupNavigation() {
+    const navLinks = document.querySelectorAll('.nav-links li');
+    const dashboardGrid = document.querySelector('.dashboard-grid');
+    
+    const sections = {
+        'dashboard': document.querySelectorAll('.card'),
+        'live-classes': document.querySelectorAll('.video-section'),
+        'study-materials': document.querySelectorAll('.materials-section'),
+        'offline-library': document.querySelectorAll('.offline-section'),
+        'assignments': document.querySelectorAll('.assignments-section')
+    };
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            // Update active state on sidebar
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            
+            const target = link.getAttribute('data-target');
+            
+            // Hide all sections first
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = 'none';
+            });
+            
+            // Show requested sections
+            if (target === 'dashboard') {
+                dashboardGrid.style.display = 'grid';
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.display = 'flex';
+                });
+            } else {
+                dashboardGrid.style.display = 'block'; // Remove grid to allow full width
+                if (sections[target]) {
+                    sections[target].forEach(card => {
+                        card.style.display = 'flex';
+                        card.style.marginBottom = '1.5rem'; // Add margin when stacked
+                    });
+                }
+            }
+        });
+    });
 }
 
 // Chart.js Setup
