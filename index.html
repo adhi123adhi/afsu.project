@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Low Bandwidth Remote Classroom</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>EduConnect</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-border-all"></i> Dashboard</li>
+                <li data-target="live-classes"><i class="fa-solid fa-video"></i> Live Classes</li>
+                <li data-target="study-materials"><i class="fa-solid fa-book-open"></i> Study Materials</li>
+                <li data-target="offline-library"><i class="fa-solid fa-download"></i> Offline Library</li>
+                <li data-target="assignments"><i class="fa-solid fa-clipboard-list"></i> Assignments</li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="offline-toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="offline-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span id="offline-toggle-text">Go Offline</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1>Student Dashboard</h1>
+                    <p class="subtitle">Low Bandwidth Adaptive System</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-signal"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Connection</span>
+                            <span class="stat-value" id="connection-status">Good</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-spinner"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Buffering Rate</span>
+                            <span class="stat-value" id="buffering-rate">2.4%</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Live Class & Video Section -->
+                <section class="card video-section">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chalkboard-user"></i> Live Class: Advanced Mathematics</h2>
+                        <span class="badge live-badge" id="live-badge">LIVE</span>
+                    </div>
+                    <div class="video-container" id="video-container">
+                        <div class="video-placeholder">
+                            <i class="fa-solid fa-play-circle play-icon"></i>
+                            <p id="video-status-text">Playing stream...</p>
+                        </div>
+                        <div class="quality-indicator" id="quality-indicator">
+                            <i class="fa-solid fa-gear"></i> <span id="current-quality">720p</span> Auto
+                        </div>
+                    </div>
+                    <div class="quality-log">
+                        <h3>Quality Adjustment Log</h3>
+                        <ul id="quality-log-list">
+                            <!-- Logs will be inserted here -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Bandwidth Monitor Section -->
+                <section class="card bandwidth-section">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-chart-line"></i> Network Monitor</h2>
+                    </div>
+                    <div class="network-stats">
+                        <div class="net-stat">
+                            <span class="net-label">Download</span>
+                            <span class="net-value" id="dl-speed">0 Kbps</span>
+                        </div>
+                        <div class="net-stat">
+                            <span class="net-label">Upload</span>
+                            <span class="net-value" id="ul-speed">0 Kbps</span>
+                        </div>
+                        <div class="net-stat">
+                            <span class="net-label">Latency</span>
+                            <span class="net-value" id="latency">0 ms</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="bandwidthChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Study Materials & Offline Library -->
+                <section class="card materials-section">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-folder-open"></i> Study Materials</h2>
+                    </div>
+                    <div class="materials-list" id="materials-list">
+                        <!-- Items generated by JS -->
+                    </div>
+                </section>
+
+                <section class="card offline-section">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-cloud-arrow-down"></i> Offline Library</h2>
+                    </div>
+                    <div class="offline-list" id="offline-list">
+                        <div class="empty-state">No items downloaded yet.</div>
+                        <!-- Items generated by JS -->
+                    </div>
+                </section>
+
+                <!-- Assignments Section -->
+                <section class="card assignments-section">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-tasks"></i> Assignments</h2>
+                    </div>
+                    <div class="assignments-list" id="assignments-list">
+                        <!-- Items generated by JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
